@@ -99,3 +99,21 @@ C se hace sí o sí: ya está aprobada y las imágenes para compartir sirven a l
 - `watch.sh` funciona en este PC. La advertencia de yt-dlp sobre «impersonation» no impide la descarga. Si se lanzan varios a la vez en segundo plano desde la herramienta, mueren al cerrarse el comando: hay que lanzarlos en un solo comando en segundo plano.
 - En Windows, FFmpeg no admite `-pattern_type glob`. Para hacer hojas de contactos, crear una lista con `file x.jpg` por línea y usar `-f concat -safe 0 -i lista.txt -vf "scale=400:-1,tile=6x4"`.
 - Los subtítulos automáticos de YouTube vienen triplicados: limpiar con `awk 'NF && !seen[$0]++'`.
+
+## 6. Elegido: B y C (Kimy, 08-12-2026). Primeras piezas, en curso
+
+Kimy eligió B (carruseles y vídeos en cuenta propia) y C (kit para creadores). Pidió empezar con 3 propuestas de vídeo y 3 de carrusel. Los textos de la app citados están comprobados en el código (`BlockedOverlay.kt`, `FriendCodeDialog.kt`, `AppLimitsScreen.kt`, `TamperGuard.kt`).
+
+Vídeos (9:16, 12-20 s, HyperFrames en `marketing/`, partiendo de `marketing/demo-video`, que ya recrea la pantalla de bloqueo):
+
+1. **«POV: tu novia tiene la llave de tu Instagram».** Pantalla «Se acabó Instagram por hoy» y una conversación inventada en tono de sketch: «dame 5 min porfa», «¿para qué?», «no». Al final llega la llave. Cierre: «Solo tu pareja o tu amigo puede darte más tiempo. Busca ScrollBan». Es un POV, no un testimonio.
+2. **«Intenté hacerle trampa a mi propia app».** Tres trampas, todas reales, y todas fallan: subir el límite pide llave («Hace falta una llave»); poner la hora en manual bloquea todas las apps con límite; quitarle el permiso deja el pacto en pausa («Algo ha tocado tu pacto.») hasta que un amigo dé su llave. Cierre: «La única salida es pedírsela a tu amigo».
+3. **«La app que no me deja subir mi propio límite».** Cómo se hace un pacto en 10 segundos: QR entre dos móviles, límite de 30 min, y subirlo ya pide su llave. No prometer el reto de enero dentro de la app hasta que exista.
+
+Carruseles (1080×1350, 4-6 diapositivas):
+
+1. **«POV: tu novia tiene la llave de tu TikTok»** (hueco de curiosidad), con la conversación diapositiva a diapositiva.
+2. **«5 cosas que hacer en enero en vez de scrollear»** (lista), con la app en la última diapositiva.
+3. **«Cómo funciona ScrollBan en 4 diapositivas»**, con capturas reales: pacto, límite, llave y reto.
+
+Estado al cortar (08-12): conceptos escritos y textos verificados. Para las capturas reales se estaban arrancando dos emuladores (`vestiarium`, solo lectura) para hacer un pacto entre ellos. Falta: capturas, componer los tres vídeos en HyperFrames (una hoja de estilos compartida para la interfaz), revisarlos fotograma a fotograma y hacer los tres carruseles.
