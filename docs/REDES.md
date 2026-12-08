@@ -116,4 +116,10 @@ Carruseles (1080×1350, 4-6 diapositivas):
 2. **«5 cosas que hacer en enero en vez de scrollear»** (lista), con la app en la última diapositiva.
 3. **«Cómo funciona ScrollBan en 4 diapositivas»**, con capturas reales: pacto, límite, llave y reto.
 
-Estado al cortar (08-12): conceptos escritos y textos verificados. Para las capturas reales se estaban arrancando dos emuladores (`vestiarium`, solo lectura) para hacer un pacto entre ellos. Falta: capturas, componer los tres vídeos en HyperFrames (una hoja de estilos compartida para la interfaz), revisarlos fotograma a fotograma y hacer los tres carruseles.
+Estado (08-12-2026, tarde): hechos los tres vídeos y los tres carruseles, pendientes de que Kimy los revise.
+
+- Fuentes en `marketing/redes/`: una carpeta de HyperFrames por pieza (`pov`, `trampa`, `limite`, `carruseles`) y las piezas comunes en `_comun` (estilos, fuentes, ayudas de animación y el cierre). Antes de tocar o renderizar, ejecutar `bash marketing/redes/preparar.sh`, que copia `_comun` dentro de cada carpeta. Render con la gráfica: `npx --yes hyperframes@0.8.174 render --gpu --quality looks --output renders/<nombre>.mp4` dentro de cada carpeta.
+- Salidas (no van a git): `marketing/redes/<vídeo>/renders/<vídeo>.mp4` y `marketing/redes/carruseles/salida/<carrusel>-<n>.png`.
+- Todas las pantallas son capturas reales del emulador. Cambios frente al plan: el POV usa YouTube en vez de Instagram/TikTok (el emulador no tiene esas apps y la pantalla de bloqueo es real); el vídeo de trampas tiene cuatro (la cuarta, inventarse la llave: «Esa llave no vale»); el QR del pacto va emborronado; las cifras de Juntos («8 h 15») son datos de prueba y solo se enseñan como pantalla.
+- El cierre dice «Gratis para Android · enlace en la bio», porque no hay ficha en tiendas.
+- Al probar la trampa del permiso salió un fallo real: sin permiso de superposición la app se cerraba en bucle. Arreglado en `OverlayService` (commit eea57af); entra en el próximo APK.

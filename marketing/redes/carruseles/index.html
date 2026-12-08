@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <title>ScrollBan · carruseles</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      /* Carruseles 4:5 (1080×1350). Una diapositiva por segundo: se exportan como PNG con
+         `hyperframes snapshot --at 0.5,1.5,...`. Las capturas son reales; la conversación de C1 es
+         un sketch inventado y la llave también. */
+      html, body { height: 1350px; }
+      .slide { position: absolute; inset: 0; overflow: hidden; }
+      .slide .bg { position: absolute; inset: 0; }
+      .k { position: absolute; left: 80px; top: 70px; font: 800 30px/1 "SP Figtree", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--suave); }
+      .n { position: absolute; right: 80px; top: 70px; font: 700 30px/1 "SP Figtree", sans-serif; color: var(--suave); }
+      .t { position: absolute; left: 80px; right: 80px; top: 150px; font: 800 92px/1.05 "SP Bricolage", sans-serif; letter-spacing: -1.5px; color: #fff; }
+      .t.big { top: 330px; font-size: 128px; }
+      .t.mid { font-size: 76px; }
+      .t .hl, .p .hl { color: var(--llave); }
+      .p { position: absolute; left: 80px; right: 80px; font: 500 44px/1.3 "SP Figtree", sans-serif; color: var(--niebla); }
+      .swipe { position: absolute; left: 80px; bottom: 80px; font: 700 38px/1 "SP Figtree", sans-serif; color: var(--llave); }
+      .num { position: absolute; left: 80px; top: 200px; font: 800 300px/1 "SP Bricolage", sans-serif; color: var(--llave); }
+      /* Móvil recortado por abajo: la captura real 1080×2400 a escala 0,5. */
+      .shot { position: absolute; left: 270px; top: 520px; width: 540px; height: 1200px; border-radius: 44px; overflow: hidden;
+        box-shadow: 0 30px 80px rgb(0 0 0 / .55), 0 0 0 9px #0E1026, 0 0 0 11px rgb(255 255 255 / .08); }
+      .shot img { width: 100%; height: 100%; display: block; }
+      .chat { position: absolute; left: 80px; right: 80px; top: 420px; display: flex; flex-direction: column; gap: 26px; }
+      .m { max-width: 80%; padding: 26px 34px; border-radius: 40px; font: 500 50px/1.25 "SP Figtree", sans-serif; }
+      .m.me { align-self: flex-end; background: #3A3F86; border-bottom-right-radius: 12px; }
+      .m.her { align-self: flex-start; background: #2A2D48; border-bottom-left-radius: 12px; }
+      .m.code { font: 700 72px/1.1 "SP Figtree", sans-serif; letter-spacing: 10px; color: var(--llave); }
+      .who { position: absolute; left: 80px; top: 290px; display: flex; align-items: center; gap: 22px; font: 700 44px/1 "SP Figtree", sans-serif; }
+      .who .av { width: 84px; height: 84px; border-radius: 50%; background: var(--llave); color: var(--tinta); font: 800 44px/84px "SP Bricolage", sans-serif; text-align: center; }
+      .brand { position: absolute; left: 80px; right: 80px; top: 470px; text-align: center; }
+      .brand .logo { font: 800 170px/1 "SP Bricolage", sans-serif; color: var(--llave); letter-spacing: -3px; }
+      .brand .p { position: static; margin-top: 40px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="carruseles" data-start="0" data-width="1080" data-height="1350" data-duration="17">
+
+      <!-- C1 · POV (0–5) -->
+      <div class="slide clip" data-start="0" data-duration="1"><div class="bg"></div>
+        <div class="k">POV</div><div class="n">1/6</div>
+        <div class="t big">Tu novia tiene la <span class="hl">llave</span> de tu YouTube</div>
+        <div class="swipe">Desliza →</div></div>
+      <div class="slide clip" data-start="1" data-duration="1"><div class="bg"></div>
+        <div class="k">21:30</div><div class="n">2/6</div>
+        <div class="t mid">Se acabó por hoy. Solo queda <span class="hl">una salida</span></div>
+        <div class="shot" style="top: 470px"><img src="assets/bloqueo.png" alt="" /></div></div>
+      <div class="slide clip" data-start="2" data-duration="1"><div class="bg"></div>
+        <div class="k">POV</div><div class="n">3/6</div>
+        <div class="who"><div class="av">L</div>Lucía</div>
+        <div class="chat"><div class="m me">amor dame 5 min de YouTube porfa</div><div class="m her">¿para qué?</div></div></div>
+      <div class="slide clip" data-start="3" data-duration="1"><div class="bg"></div>
+        <div class="k">POV</div><div class="n">4/6</div>
+        <div class="who"><div class="av">L</div>Lucía</div>
+        <div class="chat"><div class="m me">un vídeo nada más</div><div class="m her">eso dijiste ayer</div><div class="m me">porfaaaa</div></div></div>
+      <div class="slide clip" data-start="4" data-duration="1"><div class="bg"></div>
+        <div class="k">POV</div><div class="n">5/6</div>
+        <div class="who"><div class="av">L</div>Lucía</div>
+        <div class="chat"><div class="m her code">482913</div><div class="m her">5 minutos. Ni uno más</div></div></div>
+      <div class="slide clip" data-start="5" data-duration="1"><div class="bg"></div>
+        <div class="n">6/6</div>
+        <div class="t mid" style="text-align: center">Tu pareja o tu amigo guarda la llave</div>
+        <div class="brand"><div class="logo">ScrollBan</div><div class="p">Solo ellos pueden darte más tiempo.<br />Gratis para Android · enlace en la bio</div></div></div>
+
+      <!-- C2 · 5 cosas en enero (6–12) -->
+      <div class="slide clip" data-start="6" data-duration="1"><div class="bg"></div>
+        <div class="k">Enero</div><div class="n">1/7</div>
+        <div class="t big"><span class="hl">5 cosas</span> que hacer en enero en vez de scrollear</div>
+        <div class="swipe">Desliza →</div></div>
+      <div class="slide clip" data-start="7" data-duration="1"><div class="bg"></div>
+        <div class="n">2/7</div><div class="num">1</div>
+        <div class="t mid" style="top: 560px">Leer 10 páginas antes de dormir</div>
+        <div class="p" style="top: 790px">El móvil, cargando fuera del cuarto.</div></div>
+      <div class="slide clip" data-start="8" data-duration="1"><div class="bg"></div>
+        <div class="n">3/7</div><div class="num">2</div>
+        <div class="t mid" style="top: 560px">Salir a andar sin el móvil</div>
+        <div class="p" style="top: 790px">Media hora. No pasa nada.</div></div>
+      <div class="slide clip" data-start="9" data-duration="1"><div class="bg"></div>
+        <div class="n">4/7</div><div class="num">3</div>
+        <div class="t mid" style="top: 560px">Cocinar algo nuevo con alguien</div>
+        <div class="p" style="top: 790px">Sin grabarlo para stories.</div></div>
+      <div class="slide clip" data-start="10" data-duration="1"><div class="bg"></div>
+        <div class="n">5/7</div><div class="num">4</div>
+        <div class="t mid" style="top: 560px">Quedar en persona en vez de mandar memes</div>
+        <div class="p" style="top: 870px">Los memes se los cuentas en directo.</div></div>
+      <div class="slide clip" data-start="11" data-duration="1"><div class="bg"></div>
+        <div class="n">6/7</div><div class="num">5</div>
+        <div class="t mid" style="top: 560px">Aburrirte un rato</div>
+        <div class="p" style="top: 700px">Sí, en serio. Ahí salen las ideas.</div></div>
+      <div class="slide clip" data-start="12" data-duration="1"><div class="bg"></div>
+        <div class="n">7/7</div>
+        <div class="t mid" style="text-align: center">¿Y si el móvil te gana? Dale la llave a un amigo</div>
+        <div class="brand" style="top: 560px"><div class="logo">ScrollBan</div><div class="p">Gratis para Android · enlace en la bio</div></div></div>
+
+      <!-- C3 · Cómo funciona (13–16) -->
+      <div class="slide clip" data-start="13" data-duration="1"><div class="bg"></div>
+        <div class="k">ScrollBan</div><div class="n">1/4</div>
+        <div class="t mid">Sellas un pacto con un amigo: <span class="hl">QR</span> o enlace</div>
+        <div class="shot"><img src="assets/qr_borroso.png" alt="" /></div></div>
+      <div class="slide clip" data-start="14" data-duration="1"><div class="bg"></div>
+        <div class="k">ScrollBan</div><div class="n">2/4</div>
+        <div class="t mid">Pones tus límites. Bajarlos es <span class="hl">libre</span></div>
+        <div class="shot"><img src="assets/limites.png" alt="" /></div></div>
+      <div class="slide clip" data-start="15" data-duration="1"><div class="bg"></div>
+        <div class="k">ScrollBan</div><div class="n">3/4</div>
+        <div class="t mid">Subirlos pide la <span class="hl">llave de tu amigo</span></div>
+        <div class="shot"><img src="assets/llave_dialogo.png" alt="" /></div></div>
+      <div class="slide clip" data-start="16" data-duration="1"><div class="bg"></div>
+        <div class="k">ScrollBan</div><div class="n">4/4</div>
+        <div class="t mid">Y hacéis retos <span class="hl">juntos</span>. Gratis para Android</div>
+        <div class="shot"><img src="assets/juntos.png" alt="" /></div></div>
+    </div>
+    <script>
+      window.__timelines["carruseles"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
