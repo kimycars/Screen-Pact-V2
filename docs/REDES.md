@@ -123,3 +123,12 @@ Estado (08-12-2026, tarde): hechos los tres vídeos y los tres carruseles, pendi
 - Todas las pantallas son capturas reales del emulador. Cambios frente al plan: el POV usa YouTube en vez de Instagram/TikTok (el emulador no tiene esas apps y la pantalla de bloqueo es real); el vídeo de trampas tiene cuatro (la cuarta, inventarse la llave: «Esa llave no vale»); el QR del pacto va emborronado; las cifras de Juntos («8 h 15») son datos de prueba y solo se enseñan como pantalla.
 - El cierre dice «Gratis para Android · enlace en la bio», porque no hay ficha en tiendas.
 - Al probar la trampa del permiso salió un fallo real: sin permiso de superposición la app se cerraba en bucle. Arreglado en `OverlayService` (commit eea57af); entra en el próximo APK.
+## 7. Contenido a largo plazo (Kimy, 09-12-2026)
+
+Kimy revisó la primera tanda: los tres vídeos se pueden publicar tal cual. El apunte es que todo sale con el mismo estilo (móvil en el centro, fondo azul degradado, amarillo), y se nota más en los carruseles. Decisiones:
+
+- **Nada de plantillas.** Cada pieza se diseña por su cuenta; se comparten solo las piezas técnicas (fuentes, tokens, cierre), no la composición. Variar encuadre, fondo, ritmo y tipografía de una pieza a otra.
+- **Estilos permitidos:** producto (móvil y capturas), texto a pantalla completa (frase grande sobre color, sin móvil) y nativo (Notas, chat, pantalla de tiempo de uso, con aspecto de captura y no de anuncio). **Descartado el estilo real** (cara, manos o cámara de Kimy): no quiere grabar nada.
+- **Temas, todos válidos:** cómo funciona, dolor, humor y POV, datos con fuente real.
+- **Descartado el reto «30 días» con un amigo** (antes propuesta A): no hay amigo dispuesto. La prueba social no puede venir de Kimy; hay que buscarla fuera (ver abajo).
+- **Voz en off:** Kimy propuso ElevenLabs por la web con el plan gratis. Problema: según la ayuda oficial de ElevenLabs, el plan gratis no tiene licencia comercial y exige citar a ElevenLabs; un vídeo que promociona una app cuenta como uso comercial. Opciones: un plan de pago de ElevenLabs (incluye licencia comercial) o una voz local con licencia libre (Kokoro, Apache 2.0, con voces en español, por la gráfica). Pendiente de que Kimy elija.
