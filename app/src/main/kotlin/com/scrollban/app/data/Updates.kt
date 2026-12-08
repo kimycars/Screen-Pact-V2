@@ -15,6 +15,7 @@ import java.net.URL
  *
  * Es una lectura: no manda ningún dato (el servidor solo ve la visita, como con cualquier página).
  * Está en la política de privacidad. El fichero se cambia en la web cada vez que se publica un APK.
+ * El mismo fichero trae los mensajes de Kimy a la gente ([Messages]).
  */
 object Updates {
     private const val ENDPOINT = "https://www.kimycars.com/scrollban/version.json"
@@ -69,6 +70,7 @@ object Updates {
                 .putString(KEY_URL, url)
                 .putString(KEY_APK, apk)
                 .apply()
+            Messages.store(context, json.optJSONArray("mensajes"))
         }
     }
 }

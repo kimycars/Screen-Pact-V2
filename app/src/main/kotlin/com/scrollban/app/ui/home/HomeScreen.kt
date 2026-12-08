@@ -58,6 +58,8 @@ import com.scrollban.app.ui.components.QuietButton
 import com.scrollban.app.util.TamperGuard
 import com.scrollban.app.util.openUrl
 import com.scrollban.app.data.Updates
+import com.scrollban.app.data.Messages
+import com.scrollban.app.ui.common.MessageDialog
 import com.scrollban.app.data.SelfUpdate
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
@@ -92,10 +94,13 @@ fun HomeScreen(onPair: () -> Unit, onAddApps: () -> Unit, onOpenSettings: () -> 
     var timeWon by remember { mutableStateOf<TimeWon.Summary?>(null) }
     var strictHint by remember { mutableStateOf(TamperGuard.strictHintPending(context)) }
     var update by remember { mutableStateOf(Updates.pending(context)) }
+    var message by remember { mutableStateOf(Messages.pending(context)) }
     LaunchedEffect(Unit) {
         Updates.check(context)
         update = Updates.pending(context)
+        message = Messages.pending(context)
     }
+    message?.let { MessageDialog(it, onDone = { message = null }) }
     LaunchedEffect(Unit) {
         while (true) {
             streaks = History.streaks(db)

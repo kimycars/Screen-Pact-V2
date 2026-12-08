@@ -91,6 +91,9 @@ object Stats {
         Build.HARDWARE.contains("ranchu") || Build.HARDWARE.contains("goldfish") ||
         Build.MODEL.contains("sdk_gphone") || Build.PRODUCT.contains("sdk_gphone")
 
+    /** El id de estadísticas de este móvil, sin crearlo (null si nunca se ha enviado nada). */
+    fun currentId(context: Context): String? = prefs(context).getString(KEY_ID, null)
+
     private fun statsId(context: Context): String {
         val p = prefs(context)
         return p.getString(KEY_ID, null) ?: UUID.randomUUID().toString().also { p.edit().putString(KEY_ID, it).apply() }
