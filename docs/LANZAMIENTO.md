@@ -10,6 +10,8 @@ Ventaja: Pro se sigue cobrando con Stripe, sin la comisión ni la obligación de
 
 Si algún día se vuelve a Play: una dirección virtual o un apartado postal podrían resolver lo del domicilio. Falta comprobar que Google los acepta.
 
+Confirmado el 08-12-2026: las tiendas (Play y App Store) esperan hasta que los otros negocios paguen una domiciliación. Mientras, la web sigue con el APK como botón principal para Android, y se añade una lista de espera («Avísame cuando llegue») para iPhone y para quien prefiera esperar a Google Play. Guardar correos es un dato nuevo: antes de publicarla, Kimy aprueba el texto de privacidad. Pendiente de construir.
+
 ## Dónde se descarga
 
 | Sitio | Para qué | Estado |
