@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>ScrollBan · Intenté hacerle trampa a mi propia app</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared.css" />
+    <script src="escenas.js"></script>
+  </head>
+  <body>
+    <!-- Vídeo 2 de docs/REDES.md §6. Todas las pantallas son capturas reales de la app (emulador,
+         08-12-2026). Guion: subir el límite, cambiar la hora, quitar el permiso, inventar la llave. -->
+    <div id="root" data-composition-id="trampa" data-start="0" data-width="1080" data-height="1920" data-duration="19.7">
+      <div class="bg"></div>
+
+      <div class="phone" id="phone">
+        <img id="s-limites" src="assets/limites.png" alt="" />
+        <img id="s-cambiar" src="assets/cambiar120.png" alt="" />
+        <img id="s-llave" src="assets/llave_dialogo.png" alt="" />
+        <img id="s-reloj" src="assets/trampa_reloj.png" alt="" />
+        <img id="s-permiso" src="assets/trampa_permiso.png" alt="" />
+        <img id="s-mala" src="assets/llave_mala.png" alt="" />
+        <div class="tap" id="tap1" style="left: 431px; top: 820px"></div>
+      </div>
+
+      <div class="dim" id="dim1"></div>
+      <div class="say hook" id="hook">Intenté hacerle <span class="hl">trampa</span> a mi propia app</div>
+
+      <div class="say label" id="l1"><span class="pill">Trampa 1</span><br />Subirme el límite</div>
+      <div class="say label" id="l2"><span class="pill">Trampa 2</span><br />Cambiar la hora del móvil</div>
+      <div class="say label" id="l3"><span class="pill">Trampa 3</span><br />Quitarle el permiso</div>
+      <div class="say label" id="l4"><span class="pill">Trampa 4</span><br />Inventarme la llave</div>
+
+      <div class="say cap" id="c1"><span class="box">Me pide la <span class="hl">llave de un amigo</span></span></div>
+      <div class="say cap" id="c2"><span class="box">Bloquea <span class="hl">todas</span> las apps con límite</span></div>
+      <div class="say cap" id="c3"><span class="box">Al devolverlo, pacto en pausa hasta la <span class="hl">llave de un amigo</span></span></div>
+      <div class="say cap" id="c4"><span class="box">No cuela</span></div>
+
+      <div class="dim solid" id="cta-dim"></div>
+      <div class="cta">
+        <div class="line" id="cta-1">Solo tus amigos te dan más tiempo</div>
+        <div class="logo" id="cta-2">ScrollBan</div>
+        <div class="sub" id="cta-3">Gratis para Android · enlace en la bio</div>
+      </div>
+
+      <audio id="music" src="assets/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3" data-start="0" data-duration="19.7" data-volume="0.55"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const shots = ["#s-cambiar", "#s-llave", "#s-reloj", "#s-permiso", "#s-mala"];
+      gsap.set(shots, { opacity: 0 });
+      gsap.set(["#l1", "#l2", "#l3", "#l4", "#c1", "#c2", "#c3", "#c4"], { opacity: 0 });
+
+      const { cut, out, label, cap, tap, push, hook } = SB.helpers(tl);
+
+      // Gancho (0–2,73 s)
+      hook("#hook", 0.05);
+      push(0, 2.73);
+      out("#hook", 2.58); out("#dim1", 2.58);
+
+      // Trampa 1: subir el límite (2,73–6,56 s)
+      cut("#s-cambiar", 2.73); label("#l1", 2.73); push(2.73, 3.83);
+      tap("#tap1", 3.95);
+      cut("#s-llave", 4.39); cap("#c1", 4.5);
+      out("#l1", 6.41); out("#c1", 6.41);
+
+      // Trampa 2: hora manual (6,56–10,37 s)
+      cut("#s-reloj", 6.56); label("#l2", 6.56); push(6.56, 3.81);
+      cap("#c2", 7.64);
+      out("#l2", 10.22); out("#c2", 10.22);
+
+      // Trampa 3: quitar el permiso (10,37–14,2 s)
+      cut("#s-permiso", 10.37); label("#l3", 10.37); push(10.37, 3.83);
+      cap("#c3", 11.46);
+      out("#l3", 14.05); out("#c3", 14.05);
+
+      // Trampa 4: llave inventada (14,2–16,38 s)
+      cut("#s-mala", 14.2); label("#l4", 14.2); push(14.2, 2.18);
+      cap("#c4", 14.73);
+      out("#l4", 16.23); out("#c4", 16.23);
+
+      // Cierre (16,38–19,7 s)
+      SB.cta(tl, 16.38, [17.47, 18.02]);
+
+      window.__timelines["trampa"] = tl;
+    </script>
+  </body>
+</html>

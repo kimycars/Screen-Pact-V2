@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>ScrollBan · La app que no me deja subir mi propio límite</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="shared.css" />
+    <script src="escenas.js"></script>
+  </head>
+  <body>
+    <!-- Vídeo 3 de docs/REDES.md §6. Capturas reales de la app (emulador, 08-12-2026); el QR va
+         emborronado para que nadie lo escanee. Las cifras de Juntos son datos de prueba del
+         emulador: se enseñan como pantalla, nunca como resultado de nadie. -->
+    <div id="root" data-composition-id="limite" data-start="0" data-width="1080" data-height="1920" data-duration="20.2">
+      <div class="bg"></div>
+
+      <div class="phone" id="phone">
+        <img id="s-limites0" src="assets/limites.png" alt="" />
+        <img id="s-qr" src="assets/qr_borroso.png" alt="" />
+        <img id="s-limites" src="assets/limites.png" alt="" />
+        <img id="s-cambiar" src="assets/cambiar120.png" alt="" />
+        <img id="s-llave" src="assets/llave_dialogo.png" alt="" />
+        <img id="s-juntos" src="assets/juntos.png" alt="" />
+        <div class="tap" id="tap1" style="left: 431px; top: 820px"></div>
+      </div>
+
+      <div class="dim" id="dim1"></div>
+      <div class="say hook" id="hook">Me instalé una app que <span class="hl">no me deja</span> subir mi propio límite</div>
+
+      <div class="say label" id="l1"><span class="pill">Paso 1</span><br />Sellar el pacto con un amigo</div>
+      <div class="say label" id="l2"><span class="pill">Paso 2</span><br />Poner mis límites</div>
+      <div class="say label" id="l3"><span class="pill">Paso 3</span><br />Intentar subirlo</div>
+      <div class="say label" id="l4"><span class="pill">Paso 4</span><br />Hacerlo juntos</div>
+
+      <div class="say cap" id="c1"><span class="box">Cada uno escanea el <span class="hl">QR del otro</span></span></div>
+      <div class="say cap" id="c2"><span class="box">Bajarlos es <span class="hl">libre</span></span></div>
+      <div class="say cap" id="c3"><span class="box">Sin la <span class="hl">llave de mi amigo</span>, nada</span></div>
+      <div class="say cap" id="c4"><span class="box">Veis el tiempo que <span class="hl">recuperáis</span></span></div>
+
+      <div class="dim solid" id="cta-dim"></div>
+      <div class="cta">
+        <div class="line" id="cta-1">Solo tus amigos te dan más tiempo</div>
+        <div class="logo" id="cta-2">ScrollBan</div>
+        <div class="sub" id="cta-3">Gratis para Android · enlace en la bio</div>
+      </div>
+
+      <audio id="music" src="assets/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3" data-start="0" data-duration="20.2" data-volume="0.55"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      gsap.set(["#s-qr", "#s-limites", "#s-cambiar", "#s-llave", "#s-juntos"], { opacity: 0 });
+      gsap.set(["#l1", "#l2", "#l3", "#l4", "#c1", "#c2", "#c3", "#c4"], { opacity: 0 });
+      const { cut, out, label, cap, tap, push, hook } = SB.helpers(tl);
+
+      // Gancho (0–2,46 s)
+      hook("#hook", 0.05); push(0, 2.46);
+      out("#hook", 2.31); out("#dim1", 2.31);
+
+      // Paso 1: pacto por QR (2,46–6,28 s)
+      cut("#s-qr", 2.46); label("#l1", 2.46); push(2.46, 3.82);
+      cap("#c1", 3.55);
+      out("#l1", 6.13); out("#c1", 6.13);
+
+      // Paso 2: límites (6,28–10,38 s)
+      cut("#s-limites", 6.28); label("#l2", 6.28); push(6.28, 4.1);
+      cap("#c2", 7.35);
+      out("#l2", 10.23); out("#c2", 10.23);
+
+      // Paso 3: subirlo pide la llave (10,38–14,2 s)
+      cut("#s-cambiar", 10.38); label("#l3", 10.38); push(10.38, 3.82);
+      tap("#tap1", 11.55);
+      cut("#s-llave", 12.02); cap("#c3", 12.1);
+      out("#l3", 14.05); out("#c3", 14.05);
+
+      // Paso 4: Juntos (14,2–16,93 s)
+      cut("#s-juntos", 14.2); label("#l4", 14.2); push(14.2, 2.73);
+      cap("#c4", 14.73);
+      out("#l4", 16.78); out("#c4", 16.78);
+
+      // Cierre (16,93–20,2 s)
+      SB.cta(tl, 16.93, [18.01, 18.55]);
+
+      window.__timelines["limite"] = tl;
+    </script>
+  </body>
+</html>
