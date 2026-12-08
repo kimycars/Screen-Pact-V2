@@ -34,6 +34,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import com.scrollban.app.util.UsageStatsHelper
+import com.scrollban.app.util.PermissionsHelper
 import com.scrollban.app.data.Stats
 import com.scrollban.app.data.History
 
@@ -111,6 +112,10 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
         val info = OverlayInfo(pkg, appName, usedMs, limitMin, tamper, schedule)
         current.value = info
         if (rootView != null) return
+        // Sin el permiso de mostrarse encima no se puede pintar nada: intentarlo tiraba la app
+        // en bucle. La trampa ya la apunta TamperGuard; al devolver el permiso, el pacto queda en
+        // pausa hasta la llave de un amigo.
+        if (!PermissionsHelper.canDrawOverlays(this)) { stopSelf(); return }
 
         // Nombres de los amigos que pueden dar la llave ahora mismo, para la pantalla.
         scope.launch {
@@ -157,11 +162,17 @@ class OverlayService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStat
             }
         }
 
+        // El permiso se puede quitar justo entre la comprobación de arriba y este momento.
+        try {
+            wm.addView(view, params)
+        } catch (e: WindowManager.BadTokenException) {
+            stopSelf()
+            return
+        }
         rootView = view
         watchForExit()
         Stats.count(this, if (tamper != null) Stats.Event.TAMPER_BLOCK else Stats.Event.BLOCK_SHOWN)
         isShowing = true
-        wm.addView(view, params)
     }
 
     /**
